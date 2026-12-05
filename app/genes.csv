@@ -1,4 +1,4 @@
-Symbol,Description,Ensembl_ID,Chromosome,Start,End,weighted_cn
+Symbol,Description,Ensembl_ID,Chromosome,Start,End,Copy_Number
 EGFR,epidermal growth factor receptor,ENSG00000146648,chr7,55019017,55211628,2
 ERBB2,erb-b2 receptor tyrosine kinase 2,ENSG00000141736,chr17,39688094,39728658,1
 TP53,tumor protein p53,ENSG00000141510,chr17,7668421,7687490,1

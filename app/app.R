@@ -39,6 +39,12 @@ segs$hover <- paste0(segs$Chromosome, ':', format(segs$Start, big.mark = ',', sc
 
 ui <- fluidPage(
   titlePanel('Interactive Copy Number Explorer'),
+  p("A visualization of DNA copy number changes derived from whole-genome sequencing data of an ovarian cancer patient. Also helps to associate genes with copy number changes through an interactive table."),
+  p("Data source: https://portal.gdc.cancer.gov/projects/TCGA-OV, case TCGA-13-0797"),
+  h3('Instructions'),
+  p("- Click and drag on the plot to zoom into a specific region"),
+  p("- Enter a valid genomic range in the indicated format under 'Genomic region' and click 'Go to region' for precise zoom"),
+  p("- Apply a filter in the table below to highlight resulting genes in the plot"),
   fluidRow(
     column(6, textInput('region', 'Genomic region', placeholder = 'chr1:1000000-50000000')),
     column(6, tags$div(style = 'padding-top: 25px;', actionButton('go', 'Go to region'), actionButton('reset', 'Reset zoom')))
@@ -143,6 +149,7 @@ server <- function(input, output, session) {
     out[[length(out) + 1]] <- c(left, right)
     return(out)
   }
+  
   output$cn_plot <- renderPlotly({
     r <- view()
     p <- plot_ly(source = 'cn')
@@ -157,6 +164,7 @@ server <- function(input, output, session) {
                      name = state, line = list(color = colors[[state]], width = 3),
                      hoverinfo = 'text')
     }
+    
     boundaries <- lapply(chrom$offset[-1], function(x) list(type = 'line', xref = 'x', yref = 'paper', x0 = x, x1 = x, y0 = 0, y1 = 1, line = list(color = '#cccccc', width = 1, dash = 'dot'), layer = 'below'))
     highlights <- list()
     if (filter_active()) {

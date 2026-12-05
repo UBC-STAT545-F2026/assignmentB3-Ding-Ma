@@ -32,5 +32,5 @@ overlap_df <- data.frame(
 
 annotated_genes <- left_join(genes, overlap_df, by = "Symbol") %>% dplyr::rename(Copy_Number = weighted_cn)
 
-write.csv(annotated_genes, "app/genes.csv", row.names = F, quote = F)
-write.csv(segs, "app/segs.csv", row.names = F, quote = F)
+write.csv(annotated_genes, "cnv_vis/genes.csv", row.names = F, quote = F)
+write.csv(segs, "cnv_vis/segs.csv", row.names = F, quote = F)
